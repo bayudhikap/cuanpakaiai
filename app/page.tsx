@@ -110,13 +110,7 @@ export default function App() {
 // ============================================================================
 // 1. USER VIEW (HALAMAN UTAMA)
 // ============================================================================
-function UserView({
-  setView,
-  contacts,
-  categories,
-  videos,
-  premiumClasses
-}: any) {
+function UserView({setView,contacts,categories,videos,premiumClasses}: any) {
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedVideo, setSelectedVideo] = useState(null); // State khusus untuk halaman player video
@@ -632,11 +626,11 @@ function AdminDashboard({ setView, contacts, setContacts, categories, setCategor
 // --- SUB-COMPONENTS DASHBOARD CRUD ---
 
 // 3.1 Manajemen Video
-function CrudVideos({ videos, setVideos, categories }) {
+function CrudVideos({ videos, setVideos, categories }: any) {
   const [isAdding, setIsAdding] = useState(false);
   const [formData, setFormData] = useState({ title: '', desc: '', ytUrl: '', toolName: '', toolUrl: '', categoryId: '' });
 
-  const handleDelete = (id: string) => setVideos(videos.filter(v => v.id !== id));
+  const handleDelete = (id: string) => setVideos(videos.filter((v: any) => v.id !== id));
   
   const handleSubmit = (e: any) => {
     e.preventDefault();
@@ -668,7 +662,7 @@ function CrudVideos({ videos, setVideos, categories }) {
           <div>
             <label className="block text-sm font-medium mb-1">Kategori</label>
             <select value={formData.categoryId} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFormData({...formData, categoryId: e.target.value})} className="w-full p-2 border rounded">
-              {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {categories.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
           <div>
@@ -700,7 +694,7 @@ function CrudVideos({ videos, setVideos, categories }) {
             </tr>
           </thead>
           <tbody>
-            {videos.map(v => (
+            {videos.map((v: any) =>.map(v => (
               <tr key={v.id} className="border-b hover:bg-gray-50">
                 <td className="p-4">
                   <div className="font-medium text-[#0F172A]">{v.title}</div>
@@ -722,7 +716,7 @@ function CrudVideos({ videos, setVideos, categories }) {
 }
 
 // 3.2 Manajemen Kategori
-function CrudCategories({ categories, setCategories }) {
+function CrudCategories({ categories, setCategories }: any) {
   const [name, setName] = useState('');
 
   const handleAdd = (e: any) => {
@@ -732,7 +726,7 @@ function CrudCategories({ categories, setCategories }) {
     setName('');
   };
   
-  const handleDelete = (id) => setCategories(categories.filter(c => c.id !== id));
+  const handleDelete = (id: any) => setCategories(categories.filter((c: any) => c.id !== id));
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 max-w-2xl">
@@ -748,7 +742,7 @@ function CrudCategories({ categories, setCategories }) {
       </form>
 
       <ul className="space-y-2">
-        {categories.map(c => (
+        {categories.map((c: any) => (
           <li key={c.id} className="flex justify-between items-center p-3 border rounded-lg hover:bg-gray-50">
             <span className="font-medium">{c.name}</span>
             <button onClick={() => handleDelete(c.id)} className="text-red-500 p-2 hover:bg-red-50 rounded"><Trash size={16} /></button>
@@ -760,12 +754,12 @@ function CrudCategories({ categories, setCategories }) {
 }
 
 // 3.3 Manajemen Kelas Premium
-function CrudPremium({ premiumClasses, setPremiumClasses }) {
+function CrudPremium({ premiumClasses, setPremiumClasses }: any) {
   const [isAdding, setIsAdding] = useState(false);
   const [formData, setFormData] = useState({ title: '', normalPrice: '', discountPrice: '', isDiscountActive: false, link: '' });
 
-  const handleDelete = (id) => setPremiumClasses(premiumClasses.filter(c => c.id !== id));
-  
+  const handleDelete = (id: any) => setPremiumClasses(premiumClasses.filter((c: any) => c.id !== id));
+
   const handleSubmit = (e: any) => {
     e.preventDefault();
     setPremiumClasses([...premiumClasses, { 
@@ -793,23 +787,23 @@ function CrudPremium({ premiumClasses, setPremiumClasses }) {
         <form onSubmit={handleSubmit} className="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2">
             <label className="block text-sm font-medium mb-1">Judul Kelas</label>
-            <input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required />
+            <input type="text" value={formData.title} onChange={(e: any) => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Harga Normal (Rp)</label>
-            <input type="number" value={formData.normalPrice} onChange={e => setFormData({...formData, normalPrice: e.target.value})} className="w-full p-2 border rounded" required />
+            <input type="number" value={formData.normalPrice} onChange={(e: any) => setFormData({...formData, normalPrice: e.target.value})} className="w-full p-2 border rounded" required />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Harga Diskon (Rp)</label>
-            <input type="number" value={formData.discountPrice} onChange={e => setFormData({...formData, discountPrice: e.target.value})} className="w-full p-2 border rounded" />
+            <input type="number" value={formData.discountPrice} onChange={(e: any) => setFormData({...formData, discountPrice: e.target.value})} className="w-full p-2 border rounded" />
           </div>
           <div className="md:col-span-2 flex items-center gap-2">
-            <input type="checkbox" id="promoToggle" checked={formData.isDiscountActive} onChange={e => setFormData({...formData, isDiscountActive: e.target.checked})} className="w-4 h-4" />
+            <input type="checkbox" id="promoToggle" checked={formData.isDiscountActive} onChange={(e: any) => setFormData({...formData, isDiscountActive: e.target.checked})} className="w-4 h-4" />
             <label htmlFor="promoToggle" className="text-sm font-medium">Aktifkan Harga Diskon (Promo)</label>
           </div>
           <div className="md:col-span-2">
             <label className="block text-sm font-medium mb-1">Link Pembelian (Wa/Form)</label>
-            <input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full p-2 border rounded" required />
+            <input type="url" value={formData.link} onChange={(e: any) => setFormData({...formData, link: e.target.value})} className="w-full p-2 border rounded" required />
           </div>
           <div className="md:col-span-2 mt-2">
             <button type="submit" className="bg-green-600 text-white px-6 py-2 rounded-lg font-medium">Simpan Kelas</button>
@@ -840,7 +834,7 @@ function CrudPremium({ premiumClasses, setPremiumClasses }) {
 }
 
 // 3.4 Manajemen Kontak
-function CrudContacts({ contacts, setContacts }) {
+function CrudContacts({ contacts, setContacts }: any) {
   const [formData, setFormData] = useState(contacts);
   const [saved, setSaved] = useState(false);
 
@@ -857,15 +851,15 @@ function CrudContacts({ contacts, setContacts }) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-sm font-medium mb-1 text-gray-700">Nomor WhatsApp</label>
-          <input type="text" value={formData.wa} onChange={e => setFormData({...formData, wa: e.target.value})} className="w-full p-2 border rounded-lg" />
+          <input type="text" value={formData.wa} onChange={(e: any) => setFormData({...formData, wa: e.target.value})} className="w-full p-2 border rounded-lg" />
         </div>
         <div>
           <label className="block text-sm font-medium mb-1 text-gray-700">Email Utama</label>
-          <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full p-2 border rounded-lg" />
+          <input type="email" value={formData.email} onChange={(e: any) => setFormData({...formData, email: e.target.value})} className="w-full p-2 border rounded-lg" />
         </div>
         <div>
           <label className="block text-sm font-medium mb-1 text-gray-700">Nomor Telepon / Hotline</label>
-          <input type="text" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full p-2 border rounded-lg" />
+          <input type="text" value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} className="w-full p-2 border rounded-lg" />
         </div>
         
         <div className="pt-4 flex items-center gap-4">
