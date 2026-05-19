@@ -110,7 +110,13 @@ export default function App() {
 // ============================================================================
 // 1. USER VIEW (HALAMAN UTAMA)
 // ============================================================================
-function UserView({ setView, contacts, categories, videos, premiumClasses }) {
+function UserView({
+  setView,
+  contacts,
+  categories,
+  videos,
+  premiumClasses
+}: any) {
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedVideo, setSelectedVideo] = useState(null); // State khusus untuk halaman player video
@@ -491,7 +497,7 @@ function UserView({ setView, contacts, categories, videos, premiumClasses }) {
 // ============================================================================
 // 2. ADMIN LOGIN VIEW
 // ============================================================================
-function AdminLogin({ setView }) {
+function AdminLogin({ setView }: any) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -567,7 +573,7 @@ function AdminLogin({ setView }) {
 // ============================================================================
 // 3. ADMIN DASHBOARD VIEW
 // ============================================================================
-function AdminDashboard({ setView, contacts, setContacts, categories, setCategories, videos, setVideos, premiumClasses, setPremiumClasses }) {
+function AdminDashboard({ setView, contacts, setContacts, categories, setCategories, videos, setVideos, premiumClasses, setPremiumClasses }: any) {
   const [activeTab, setActiveTab] = useState('videos');
 
   const tabs = [
