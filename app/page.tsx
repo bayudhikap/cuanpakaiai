@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect } from 'react';
 import { 
   Play, MousePointerClick, CheckCircle, Video, List, CreditCard, 
@@ -424,7 +425,7 @@ function UserView({ setView, contacts, categories, videos, premiumClasses }) {
                     rel="noreferrer"
                     className="w-full bg-[#2563EB] hover:bg-[#1E40AF] text-white px-6 py-4 rounded-xl font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2"
                   >
-                    Buka Tool Sekarang <Sparkles size={18} />
+                    Buka Tool Sekarang <Sparkles size={16} />
                   </a>
                 )}
               </div>
@@ -490,3 +491,382 @@ function UserView({ setView, contacts, categories, videos, premiumClasses }) {
 // ============================================================================
 // 2. ADMIN LOGIN VIEW
 // ============================================================================
+function AdminLogin({ setView }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (username === '1' && password === '1') {
+      setView('adminDashboard');
+    } else {
+      setError('Username atau Password salah!');
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] px-4">
+      <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 w-full max-w-md">
+        <div className="text-center mb-8">
+          <div className="flex justify-center mb-4">
+            <div className="bg-blue-100 p-3 rounded-full text-[#2563EB]">
+              <Settings size={32} />
+            </div>
+          </div>
+          <h2 className="text-2xl font-bold text-[#0F172A]">Login Admin</h2>
+          <p className="text-gray-500 text-sm">Masuk untuk mengelola konten CuanPakaiAI</p>
+        </div>
+
+        {error && (
+          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4 border border-red-200 text-center">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="space-y-5">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <input 
+              type="text" 
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none transition"
+              placeholder="Masukkan username"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input 
+              type="password" 
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none transition"
+              placeholder="Masukkan password"
+            />
+          </div>
+          <button 
+            type="submit"
+            className="w-full bg-[#2563EB] hover:bg-[#1E40AF] text-white py-3 rounded-lg font-bold shadow-md transition mt-4"
+          >
+            Masuk Dashboard
+          </button>
+        </form>
+
+        <button 
+          onClick={() => setView('home')}
+          className="w-full text-center mt-6 text-sm text-gray-500 hover:text-[#2563EB]"
+        >
+          &larr; Kembali ke Website
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 3. ADMIN DASHBOARD VIEW
+// ============================================================================
+function AdminDashboard({ setView, contacts, setContacts, categories, setCategories, videos, setVideos, premiumClasses, setPremiumClasses }) {
+  const [activeTab, setActiveTab] = useState('videos');
+
+  const tabs = [
+    { id: 'videos', label: 'Manajemen Video', icon: Video },
+    { id: 'categories', label: 'Kategori', icon: List },
+    { id: 'premium', label: 'Kelas Premium', icon: CreditCard },
+    { id: 'contacts', label: 'Info Kontak', icon: Phone },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col md:flex-row bg-gray-100">
+      {/* Sidebar */}
+      <aside className="w-full md:w-64 bg-white border-r border-gray-200 shadow-sm flex flex-col">
+        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+          <div className="font-bold text-[#2563EB] flex items-center gap-2">
+            <Settings size={20} /> Admin Panel
+          </div>
+        </div>
+        <div className="p-4 flex-grow space-y-2">
+          {tabs.map(tab => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition ${activeTab === tab.id ? 'bg-[#2563EB] text-white shadow-md' : 'text-gray-600 hover:bg-gray-50'}`}
+              >
+                <Icon size={18} /> {tab.label}
+              </button>
+            )
+          })}
+        </div>
+        <div className="p-4 border-t border-gray-100">
+          <button 
+            onClick={() => setView('home')}
+            className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl font-medium transition"
+          >
+            <LogOut size={18} /> Keluar (Ke Web)
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <main className="flex-grow p-6 md:p-10 overflow-y-auto max-h-screen">
+        <div className="max-w-5xl mx-auto">
+          {activeTab === 'videos' && <CrudVideos videos={videos} setVideos={setVideos} categories={categories} />}
+          {activeTab === 'categories' && <CrudCategories categories={categories} setCategories={setCategories} />}
+          {activeTab === 'premium' && <CrudPremium premiumClasses={premiumClasses} setPremiumClasses={setPremiumClasses} />}
+          {activeTab === 'contacts' && <CrudContacts contacts={contacts} setContacts={setContacts} />}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+// --- SUB-COMPONENTS DASHBOARD CRUD ---
+
+// 3.1 Manajemen Video
+function CrudVideos({ videos, setVideos, categories }) {
+  const [isAdding, setIsAdding] = useState(false);
+  const [formData, setFormData] = useState({ title: '', desc: '', ytUrl: '', toolName: '', toolUrl: '', categoryId: '' });
+
+  const handleDelete = (id) => setVideos(videos.filter(v => v.id !== id));
+  
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.title || !formData.ytUrl) return alert('Judul dan URL YouTube wajib diisi!');
+    setVideos([...videos, { ...formData, id: Date.now(), categoryId: parseInt(formData.categoryId) || categories[0]?.id }]);
+    setIsAdding(false);
+    setFormData({ title: '', desc: '', ytUrl: '', toolName: '', toolUrl: '', categoryId: '' });
+  };
+
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-xl font-bold">Manajemen Video Pembelajaran</h2>
+        <button onClick={() => setIsAdding(!isAdding)} className="bg-[#2563EB] text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-[#1E40AF]">
+          {isAdding ? <X size={16} /> : <Plus size={16} />} {isAdding ? 'Batal' : 'Tambah Video'}
+        </button>
+      </div>
+
+      {isAdding && (
+        <form onSubmit={handleSubmit} className="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium mb-1">Judul Video</label>
+            <input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium mb-1">Deskripsi Singkat</label>
+            <textarea value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full p-2 border rounded" rows="2" required></textarea>
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Kategori</label>
+            <select value={formData.categoryId} onChange={e => setFormData({...formData, categoryId: e.target.value})} className="w-full p-2 border rounded">
+              {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">URL YouTube</label>
+            <input type="url" value={formData.ytUrl} onChange={e => setFormData({...formData, ytUrl: e.target.value})} placeholder="https://youtube.com/watch?v=..." className="w-full p-2 border rounded" required />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Nama Tool AI (Opsional)</label>
+            <input type="text" value={formData.toolName} onChange={e => setFormData({...formData, toolName: e.target.value})} className="w-full p-2 border rounded" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">URL Tool (Opsional)</label>
+            <input type="url" value={formData.toolUrl} onChange={e => setFormData({...formData, toolUrl: e.target.value})} className="w-full p-2 border rounded" />
+          </div>
+          <div className="md:col-span-2 mt-2">
+            <button type="submit" className="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700">Simpan Video</button>
+          </div>
+        </form>
+      )}
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-gray-50 text-gray-600 text-sm border-b">
+              <th className="p-4 font-medium">Video</th>
+              <th className="p-4 font-medium">Kategori</th>
+              <th className="p-4 font-medium">Tool AI</th>
+              <th className="p-4 font-medium w-24">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {videos.map(v => (
+              <tr key={v.id} className="border-b hover:bg-gray-50">
+                <td className="p-4">
+                  <div className="font-medium text-[#0F172A]">{v.title}</div>
+                  <div className="text-xs text-blue-500 truncate w-48">{v.ytUrl}</div>
+                </td>
+                <td className="p-4 text-sm">{categories.find(c => c.id === v.categoryId)?.name}</td>
+                <td className="p-4 text-sm">{v.toolName || '-'}</td>
+                <td className="p-4">
+                  <button onClick={() => handleDelete(v.id)} className="text-red-500 p-2 hover:bg-red-50 rounded"><Trash size={18} /></button>
+                </td>
+              </tr>
+            ))}
+            {videos.length === 0 && <tr><td colSpan="4" className="text-center p-6 text-gray-500">Tidak ada data video</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+// 3.2 Manajemen Kategori
+function CrudCategories({ categories, setCategories }) {
+  const [name, setName] = useState('');
+
+  const handleAdd = (e) => {
+    e.preventDefault();
+    if(!name.trim()) return;
+    setCategories([...categories, { id: Date.now(), name }]);
+    setName('');
+  };
+  
+  const handleDelete = (id) => setCategories(categories.filter(c => c.id !== id));
+
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 max-w-2xl">
+      <h2 className="text-xl font-bold mb-6">Manajemen Kategori</h2>
+      
+      <form onSubmit={handleAdd} className="flex gap-2 mb-6">
+        <input 
+          type="text" value={name} onChange={e => setName(e.target.value)}
+          placeholder="Nama kategori baru..."
+          className="flex-grow p-2 border rounded-lg focus:border-[#2563EB] outline-none" required 
+        />
+        <button type="submit" className="bg-[#2563EB] text-white px-4 py-2 rounded-lg font-medium">Tambah</button>
+      </form>
+
+      <ul className="space-y-2">
+        {categories.map(c => (
+          <li key={c.id} className="flex justify-between items-center p-3 border rounded-lg hover:bg-gray-50">
+            <span className="font-medium">{c.name}</span>
+            <button onClick={() => handleDelete(c.id)} className="text-red-500 p-2 hover:bg-red-50 rounded"><Trash size={16} /></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// 3.3 Manajemen Kelas Premium
+function CrudPremium({ premiumClasses, setPremiumClasses }) {
+  const [isAdding, setIsAdding] = useState(false);
+  const [formData, setFormData] = useState({ title: '', normalPrice: '', discountPrice: '', isDiscountActive: false, link: '' });
+
+  const handleDelete = (id) => setPremiumClasses(premiumClasses.filter(c => c.id !== id));
+  
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setPremiumClasses([...premiumClasses, { 
+      id: Date.now(), 
+      title: formData.title,
+      normalPrice: Number(formData.normalPrice),
+      discountPrice: Number(formData.discountPrice) || 0,
+      isDiscountActive: formData.isDiscountActive,
+      link: formData.link
+    }]);
+    setIsAdding(false);
+    setFormData({ title: '', normalPrice: '', discountPrice: '', isDiscountActive: false, link: '' });
+  };
+
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-xl font-bold">Manajemen Kelas Premium</h2>
+        <button onClick={() => setIsAdding(!isAdding)} className="bg-[#2563EB] text-white px-4 py-2 rounded-lg flex items-center gap-2">
+          {isAdding ? <X size={16} /> : <Plus size={16} />} Tambah Kelas
+        </button>
+      </div>
+
+      {isAdding && (
+        <form onSubmit={handleSubmit} className="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium mb-1">Judul Kelas</label>
+            <input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Harga Normal (Rp)</label>
+            <input type="number" value={formData.normalPrice} onChange={e => setFormData({...formData, normalPrice: e.target.value})} className="w-full p-2 border rounded" required />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Harga Diskon (Rp)</label>
+            <input type="number" value={formData.discountPrice} onChange={e => setFormData({...formData, discountPrice: e.target.value})} className="w-full p-2 border rounded" />
+          </div>
+          <div className="md:col-span-2 flex items-center gap-2">
+            <input type="checkbox" id="promoToggle" checked={formData.isDiscountActive} onChange={e => setFormData({...formData, isDiscountActive: e.target.checked})} className="w-4 h-4" />
+            <label htmlFor="promoToggle" className="text-sm font-medium">Aktifkan Harga Diskon (Promo)</label>
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium mb-1">Link Pembelian (Wa/Form)</label>
+            <input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full p-2 border rounded" required />
+          </div>
+          <div className="md:col-span-2 mt-2">
+            <button type="submit" className="bg-green-600 text-white px-6 py-2 rounded-lg font-medium">Simpan Kelas</button>
+          </div>
+        </form>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {premiumClasses.map(cls => (
+          <div key={cls.id} className="border p-4 rounded-xl flex flex-col relative">
+            <button onClick={() => handleDelete(cls.id)} className="absolute top-4 right-4 text-red-500 p-1 hover:bg-red-50 rounded"><Trash size={16} /></button>
+            <h3 className="font-bold text-lg pr-8">{cls.title}</h3>
+            <div className="mt-2 text-sm">
+              <span className="text-gray-500 line-through mr-2">{formatRupiah(cls.normalPrice)}</span>
+              {cls.isDiscountActive && <span className="font-bold text-green-600">{formatRupiah(cls.discountPrice)}</span>}
+            </div>
+            <div className="mt-1 text-xs text-blue-500 truncate">{cls.link}</div>
+            <div className="mt-3">
+              <span className={`text-xs px-2 py-1 rounded ${cls.isDiscountActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
+                {cls.isDiscountActive ? 'Promo Aktif' : 'Harga Normal'}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// 3.4 Manajemen Kontak
+function CrudContacts({ contacts, setContacts }) {
+  const [formData, setFormData] = useState(contacts);
+  const [saved, setSaved] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setContacts(formData);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 3000);
+  };
+
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 max-w-2xl">
+      <h2 className="text-xl font-bold mb-6">Informasi Kontak Website</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1 text-gray-700">Nomor WhatsApp</label>
+          <input type="text" value={formData.wa} onChange={e => setFormData({...formData, wa: e.target.value})} className="w-full p-2 border rounded-lg" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1 text-gray-700">Email Utama</label>
+          <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full p-2 border rounded-lg" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1 text-gray-700">Nomor Telepon / Hotline</label>
+          <input type="text" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full p-2 border rounded-lg" />
+        </div>
+        
+        <div className="pt-4 flex items-center gap-4">
+          <button type="submit" className="bg-[#2563EB] text-white px-6 py-2 rounded-lg font-medium hover:bg-[#1E40AF]">Simpan Perubahan</button>
+          {saved && <span className="text-green-600 text-sm font-medium flex items-center gap-1"><CheckCircle size={16} /> Tersimpan!</span>}
+        </div>
+      </form>
+    </div>
+  );
+}
