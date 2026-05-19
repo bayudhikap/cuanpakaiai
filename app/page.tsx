@@ -12,7 +12,7 @@ interface CategoryType { id: number; name: string; }
 interface VideoType { id: number; title: string; desc: string; ytUrl: string; toolName: string; toolUrl: string; categoryId: number; }
 interface PremiumClassType { id: number; title: string; normalPrice: number; discountPrice: number; isDiscountActive: boolean; link: string; }
 
-// Interface khusus untuk mengunci tipe data props UserView agar Vercel tidak error
+// Interface khusus untuk mengunci tipe data props agar Vercel tidak error
 interface UserViewProps {
   setView: (view: string) => void;
   contacts: ContactType;
@@ -179,6 +179,7 @@ function UserView({ setView, contacts, categories, videos, premiumClasses }: Use
         </div>
       </nav>
 
+      {/* Tampilan Player Khusus Jika Sedang Memutar Video */}
       {activeVideo ? (
         <section className="bg-gray-900 min-h-screen pt-8 pb-20 px-4 md:px-8 flex-grow">
           <div className="max-w-5xl mx-auto">
@@ -500,7 +501,7 @@ function AdminLogin({ setView }: AdminLoginProps) {
               type="text" 
               value={username} 
               onChange={(e) => setUsername(e.target.value)} 
-              className="w-full px-4 py-2 rounded-lg border" 
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2563EB] outline-none transition" 
               placeholder="username" 
             />
           </div>
@@ -510,11 +511,11 @@ function AdminLogin({ setView }: AdminLoginProps) {
               type="password" 
               value={password} 
               onChange={(e) => setPassword(e.target.value)} 
-              className="w-full px-4 py-2 rounded-lg border" 
+              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2563EB] outline-none transition" 
               placeholder="password" 
             />
           </div>
-          <button type="submit" className="w-full bg-[#2563EB] text-white py-3 rounded-lg font-bold">Masuk</button>
+          <button type="submit" className="w-full bg-[#2563EB] hover:bg-[#1E40AF] text-white py-3 rounded-lg font-bold transition">Masuk</button>
         </form>
         <button onClick={() => setView('home')} className="w-full text-center mt-6 text-sm text-gray-500 hover:text-[#2563EB]">&larr; Kembali</button>
       </div>
@@ -574,7 +575,7 @@ function AdminDashboard({ setView, contacts, setContacts, categories, setCategor
   );
 }
 
-// --- SUB-COMPONENTS CRUD PANEL (DIPASTIKAN TYPE SAFE) ---
+// --- SUB-COMPONENTS CRUD PANEL ---
 interface CrudVideosProps { videos: VideoType[]; setVideos: (v: VideoType[]) => void; categories: CategoryType[]; }
 function CrudVideos({ videos, setVideos, categories }: CrudVideosProps) {
   const [isAdding, setIsAdding] = useState<boolean>(false);
@@ -588,32 +589,82 @@ function CrudVideos({ videos, setVideos, categories }: CrudVideosProps) {
     setFormData({ title: '', desc: '', ytUrl: '', toolName: '', toolUrl: '', categoryId: '' });
   };
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
   return (
-    <div className="bg-white rounded-2xl shadow-sm border p-6">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-bold">Manajemen Video</h2>
-        <button onClick={() => setIsAdding(!isAdding)} className="bg-[#2563EB] text-white px-4 py-2 rounded-lg">{isAdding ? 'Batal' : 'Tambah'}</button>
+        <h2 className="text-xl font-bold">Manajemen Video Pembelajaran</h2>
+        <button onClick={() => setIsAdding(!isAdding)} className="bg-[#2563EB] hover:bg-[#1E40AF] transition text-white px-4 py-2 rounded-lg flex items-center gap-2">
+          {isAdding ? <X size={16} /> : <Plus size={16} />} {isAdding ? 'Batal' : 'Tambah'}
+        </button>
       </div>
+
       {isAdding && (
-        <form onSubmit={handleSubmit} className="bg-gray-50 p-6 rounded-xl border mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="md:col-span-2"><label className="block text-sm mb-1">Judul</label><input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required /></div>
-          <div className="md:col-span-2"><label className="block text-sm mb-1">Deskripsi</label><textarea value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full p-2 border rounded" required></textarea></div>
-          <div><label className="block text-sm mb-1">Kategori</label><select value={formData.categoryId} onChange={e => setFormData({...formData, categoryId: e.target.value})} className="w-full p-2 border rounded">{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-          <div><label className="block text-sm mb-1">URL YouTube</label><input type="url" value={formData.ytUrl} onChange={e => setFormData({...formData, ytUrl: e.target.value})} className="w-full p-2 border rounded" required /></div>
-          <div className="md:col-span-2"><button type="submit" className="bg-green-600 text-white px-6 py-2 rounded-lg">Simpan</button></div>
+        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl border border-gray-200 mb-8 grid grid-cols-1 md:grid-cols-2 gap-5 shadow-sm">
+          <div className="md:col-span-2">
+            <label className="block text-sm font-semibold mb-2 text-gray-700">Judul Video</label>
+            <input type="text" name="title" value={formData.title} onChange={handleChange} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" required />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-semibold mb-2 text-gray-700">Deskripsi Singkat</label>
+            <textarea name="desc" value={formData.desc} onChange={handleChange} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" rows={3} required></textarea>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700">Kategori</label>
+            <select name="categoryId" value={formData.categoryId} onChange={handleChange} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none">
+              {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700">URL YouTube</label>
+            <input type="url" name="ytUrl" value={formData.ytUrl} onChange={handleChange} placeholder="https://youtube.com/watch?v=..." className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" required />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700">Nama Tool AI (Opsional)</label>
+            <input type="text" name="toolName" value={formData.toolName} onChange={handleChange} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700">URL Tool (Opsional)</label>
+            <input type="url" name="toolUrl" value={formData.toolUrl} onChange={handleChange} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" />
+          </div>
+          <div className="md:col-span-2 mt-2">
+            <button type="submit" className="bg-[#16a34a] hover:bg-[#15803d] transition text-white px-6 py-3 rounded-lg font-bold shadow-sm">Simpan Video</button>
+          </div>
         </form>
       )}
-      <table className="w-full text-left">
-        <thead><tr className="bg-gray-50 border-b"><th className="p-4">Video</th><th className="p-4">Aksi</th></tr></thead>
-        <tbody>
-          {videos.map((v: VideoType) => (
-            <tr key={v.id} className="border-b">
-              <td className="p-4"><div className="font-medium">{v.title}</div></td>
-              <td className="p-4"><button onClick={() => setVideos(videos.filter(item => item.id !== v.id))} className="text-red-500"><Trash size={18} /></button></td>
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="border-b border-gray-200">
+              <th className="p-4 font-semibold text-gray-600 text-sm">Video</th>
+              <th className="p-4 font-semibold text-gray-600 text-sm">Kategori</th>
+              <th className="p-4 font-semibold text-gray-600 text-sm">Tool AI</th>
+              <th className="p-4 font-semibold text-gray-600 text-sm w-24">Aksi</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {videos.map((v: VideoType) => (
+              <tr key={v.id} className="border-b border-gray-100 hover:bg-gray-50 transition">
+                <td className="p-4">
+                  <div className="font-semibold text-[#0F172A]">{v.title}</div>
+                  <div className="text-xs text-[#2563EB] w-48 md:w-auto truncate mt-1 hover:underline cursor-pointer">{v.ytUrl}</div>
+                </td>
+                <td className="p-4 text-sm text-gray-700">{categories.find(c => c.id === v.categoryId)?.name}</td>
+                <td className="p-4 text-sm text-gray-700">{v.toolName || '-'}</td>
+                <td className="p-4">
+                  <button onClick={() => setVideos(videos.filter(item => item.id !== v.id))} className="text-red-500 hover:text-red-700 transition">
+                    <Trash size={18} />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -623,9 +674,9 @@ function CrudCategories({ categories, setCategories }: CrudCategoriesProps) {
   const [name, setName] = useState<string>('');
   const handleAdd = (e: React.FormEvent) => { e.preventDefault(); if(name) { setCategories([...categories, { id: Date.now(), name }]); setName(''); } };
   return (
-    <div className="bg-white rounded-2xl shadow-sm border p-6 max-w-2xl">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 max-w-2xl">
       <h2 className="text-xl font-bold mb-6">Kategori</h2>
-      <form onSubmit={handleAdd} className="flex gap-2 mb-6"><input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama..." className="flex-grow p-2 border rounded-lg" required /><button type="submit" className="bg-[#2563EB] text-white px-4 py-2 rounded-lg">Tambah</button></form>
+      <form onSubmit={handleAdd} className="flex gap-2 mb-6"><input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama..." className="flex-grow p-2 border rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" required /><button type="submit" className="bg-[#2563EB] text-white px-4 py-2 rounded-lg">Tambah</button></form>
       <ul className="space-y-2">{categories.map((c: CategoryType) => (<li key={c.id} className="flex justify-between p-3 border rounded-lg"><span>{c.name}</span><button onClick={() => setCategories(categories.filter(item => item.id !== c.id))} className="text-red-500"><Trash size={16} /></button></li>))}</ul>
     </div>
   );
@@ -643,18 +694,21 @@ function CrudPremium({ premiumClasses, setPremiumClasses }: CrudPremiumProps) {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border p-6">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
       <div className="flex justify-between items-center mb-6"><h2 className="text-xl font-bold">Kelas Premium</h2><button onClick={() => setIsAdding(!isAdding)} className="bg-[#2563EB] text-white px-4 py-2 rounded-lg">Tambah</button></div>
       {isAdding && (
         <form onSubmit={handleSubmit} className="bg-gray-50 p-6 rounded-xl border mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="md:col-span-2"><label className="block text-sm mb-1">Judul</label><input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required /></div>
-          <div><label className="block text-sm mb-1">Harga Normal</label><input type="number" value={formData.normalPrice} onChange={e => setFormData({...formData, normalPrice: e.target.value})} className="w-full p-2 border rounded" required /></div>
-          <div className="md:col-span-2"><button type="submit" className="bg-green-600 text-white px-6 py-2 rounded-lg">Simpan</button></div>
+          <div className="md:col-span-2"><label className="block text-sm mb-1">Judul</label><input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded focus:ring-2 focus:ring-[#2563EB] outline-none" required /></div>
+          <div><label className="block text-sm mb-1">Harga Normal</label><input type="number" value={formData.normalPrice} onChange={e => setFormData({...formData, normalPrice: e.target.value})} className="w-full p-2 border rounded focus:ring-2 focus:ring-[#2563EB] outline-none" required /></div>
+          <div><label className="block text-sm mb-1">Harga Diskon</label><input type="number" value={formData.discountPrice} onChange={e => setFormData({...formData, discountPrice: e.target.value})} className="w-full p-2 border rounded focus:ring-2 focus:ring-[#2563EB] outline-none" /></div>
+          <div className="md:col-span-2 flex items-center gap-2"><input type="checkbox" checked={formData.isDiscountActive} onChange={e => setFormData({...formData, isDiscountActive: e.target.checked})} className="w-4 h-4" /><label>Aktifkan Diskon</label></div>
+          <div className="md:col-span-2"><label className="block text-sm mb-1">Link Pembelian</label><input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full p-2 border rounded focus:ring-2 focus:ring-[#2563EB] outline-none" required /></div>
+          <div className="md:col-span-2"><button type="submit" className="bg-[#16a34a] text-white px-6 py-2 rounded-lg">Simpan</button></div>
         </form>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {premiumClasses.map((cls: PremiumClassType) => (
-          <div key={cls.id} className="border p-4 rounded-xl relative"><button onClick={() => setPremiumClasses(premiumClasses.filter(item => item.id !== cls.id))} className="absolute top-4 right-4 text-red-500"><Trash size={16} /></button><h3 className="font-bold">{cls.title}</h3><div className="mt-2 text-sm text-gray-500">{formatRupiah(cls.normalPrice)}</div></div>
+          <div key={cls.id} className="border p-4 rounded-xl relative"><button onClick={() => setPremiumClasses(premiumClasses.filter(item => item.id !== cls.id))} className="absolute top-4 right-4 text-red-500"><Trash size={16} /></button><h3 className="font-bold">{cls.title}</h3><div className="mt-2 text-sm text-gray-500 line-through">{formatRupiah(cls.normalPrice)}</div>{cls.isDiscountActive && <div className="font-bold text-green-600">{formatRupiah(cls.discountPrice)}</div>}</div>
         ))}
       </div>
     </div>
@@ -667,12 +721,13 @@ function CrudContacts({ contacts, setContacts }: CrudContactsProps) {
   const [saved, setSaved] = useState<boolean>(false);
   const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); setContacts(formData); setSaved(true); setTimeout(() => setSaved(false), 3000); };
   return (
-    <div className="bg-white rounded-2xl shadow-sm border p-6 max-w-2xl">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 max-w-2xl">
       <h2 className="text-xl font-bold mb-6">Informasi Kontak</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div><label className="block text-sm mb-1">WhatsApp</label><input type="text" value={formData.wa} onChange={e => setFormData({...formData, wa: e.target.value})} className="w-full p-2 border rounded-lg" /></div>
-        <div><label className="block text-sm mb-1">Email</label><input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full p-2 border rounded-lg" /></div>
-        <div className="pt-4 flex items-center gap-4"><button type="submit" className="bg-[#2563EB] text-white px-6 py-2 rounded-lg">Simpan</button>{saved && <span className="text-green-600">&bull; Tersimpan!</span>}</div>
+        <div><label className="block text-sm mb-1">WhatsApp</label><input type="text" value={formData.wa} onChange={e => setFormData({...formData, wa: e.target.value})} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" /></div>
+        <div><label className="block text-sm mb-1">Email</label><input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" /></div>
+        <div><label className="block text-sm mb-1">Telepon</label><input type="text" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-[#2563EB] outline-none" /></div>
+        <div className="pt-4 flex items-center gap-4"><button type="submit" className="bg-[#2563EB] text-white px-6 py-2 rounded-lg">Simpan</button>{saved && <span className="text-green-600 flex items-center gap-1"><CheckCircle size={16} /> Tersimpan!</span>}</div>
       </form>
     </div>
   );
