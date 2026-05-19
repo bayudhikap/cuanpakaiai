@@ -481,7 +481,7 @@ function AdminLogin({ setView }: AdminLoginProps) {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === '1' && password === '1') { setView('adminDashboard'); } 
+    if (username === 'usernamer' && password === 'password') { setView('adminDashboard'); } 
     else { setError('Username atau Password salah!'); }
   };
 
