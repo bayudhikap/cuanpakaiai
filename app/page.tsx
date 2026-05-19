@@ -36,13 +36,13 @@ const customStyles = `
 `;
 
 // --- UTILITY FUNCTIONS ---
-const getYoutubeId = (url) => {
+const getYoutubeId = (url: string) => {
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
   const match = url.match(regExp);
   return (match && match[2].length === 11) ? match[2] : null;
 };
 
-const formatRupiah = (number) => {
+const formatRupiah = (number: number) => {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
 };
 
@@ -653,29 +653,29 @@ function CrudVideos({ videos, setVideos, categories }) {
         <form onSubmit={handleSubmit} className="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2">
             <label className="block text-sm font-medium mb-1">Judul Video</label>
-            <input type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required />
+            <input type="text" value={formData.title} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData, title: e.target.value})} className="w-full p-2 border rounded" required />
           </div>
           <div className="md:col-span-2">
             <label className="block text-sm font-medium mb-1">Deskripsi Singkat</label>
-            <textarea value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full p-2 border rounded" rows="2" required></textarea>
+            <textarea value={formData.desc} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData({...formData, desc: e.target.value})} className="w-full p-2 border rounded" rows="2" required></textarea>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Kategori</label>
-            <select value={formData.categoryId} onChange={e => setFormData({...formData, categoryId: e.target.value})} className="w-full p-2 border rounded">
+            <select value={formData.categoryId} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFormData({...formData, categoryId: e.target.value})} className="w-full p-2 border rounded">
               {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">URL YouTube</label>
-            <input type="url" value={formData.ytUrl} onChange={e => setFormData({...formData, ytUrl: e.target.value})} placeholder="https://youtube.com/watch?v=..." className="w-full p-2 border rounded" required />
+            <input type="url" value={formData.ytUrl} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData, ytUrl: e.target.value})} placeholder="https://youtube.com/watch?v=..." className="w-full p-2 border rounded" required />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Nama Tool AI (Opsional)</label>
-            <input type="text" value={formData.toolName} onChange={e => setFormData({...formData, toolName: e.target.value})} className="w-full p-2 border rounded" />
+            <input type="text" value={formData.toolName} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData, toolName: e.target.value})} className="w-full p-2 border rounded" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">URL Tool (Opsional)</label>
-            <input type="url" value={formData.toolUrl} onChange={e => setFormData({...formData, toolUrl: e.target.value})} className="w-full p-2 border rounded" />
+            <input type="url" value={formData.toolUrl} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData, toolUrl: e.target.value})} className="w-full p-2 border rounded" />
           </div>
           <div className="md:col-span-2 mt-2">
             <button type="submit" className="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700">Simpan Video</button>
@@ -734,7 +734,7 @@ function CrudCategories({ categories, setCategories }) {
       
       <form onSubmit={handleAdd} className="flex gap-2 mb-6">
         <input 
-          type="text" value={name} onChange={e => setName(e.target.value)}
+          type="text" value={name} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
           placeholder="Nama kategori baru..."
           className="flex-grow p-2 border rounded-lg focus:border-[#2563EB] outline-none" required 
         />
