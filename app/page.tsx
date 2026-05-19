@@ -1,5 +1,8 @@
 "use client";
-
+javascript
+    import { db } from './firebase';
+    import { useEffect } from 'react';
+    import { collection, getDocs } from "firebase/firestore";
 import React, { useState } from 'react';
 import { 
   Play, MousePointerClick, CheckCircle, Video, List, CreditCard, 
@@ -93,6 +96,18 @@ const initialPremium: PremiumClassType[] = [
 // MAIN APP COMPONENT
 // ============================================================================
 export default function App() {
+  useEffect(() => {
+      const cekKoneksi = async () => {
+        try {
+          // Kita coba ambil data dari koleksi bernama 'test'
+          const querySnapshot = await getDocs(collection(db, "test"));
+          console.log("Firebase sukses terhubung!");
+        } catch (error) {
+          console.error("Firebase gagal terhubung:", error);
+        }
+      };
+      cekKoneksi();
+    }, []);
   const [view, setView] = useState<string>('home'); 
   const [contacts, setContacts] = useState<ContactType>(initialContacts);
   const [categories, setCategories] = useState<CategoryType[]>(initialCategories);
