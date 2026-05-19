@@ -228,7 +228,7 @@ function UserView({
                   type="text"
                   placeholder="Cari judul video, materi, atau nama AI tool..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e: any) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-10 py-4 rounded-2xl border border-gray-200 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-100 outline-none transition shadow-sm text-gray-700 font-medium"
                 />
                 {searchQuery && (
@@ -502,7 +502,7 @@ function AdminLogin({ setView }: any) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const handleLogin = (e) => {
+  const handleLogin = (e: any) => {
     e.preventDefault();
     if (username === '1' && password === '1') {
       setView('adminDashboard');
@@ -536,7 +536,7 @@ function AdminLogin({ setView }: any) {
             <input 
               type="text" 
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e: any) => setUsername(e.target.value)}
               className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none transition"
               placeholder="Masukkan username"
             />
@@ -636,9 +636,9 @@ function CrudVideos({ videos, setVideos, categories }) {
   const [isAdding, setIsAdding] = useState(false);
   const [formData, setFormData] = useState({ title: '', desc: '', ytUrl: '', toolName: '', toolUrl: '', categoryId: '' });
 
-  const handleDelete = (id) => setVideos(videos.filter(v => v.id !== id));
+  const handleDelete = (id: string) => setVideos(videos.filter(v => v.id !== id));
   
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: any) => {
     e.preventDefault();
     if (!formData.title || !formData.ytUrl) return alert('Judul dan URL YouTube wajib diisi!');
     setVideos([...videos, { ...formData, id: Date.now(), categoryId: parseInt(formData.categoryId) || categories[0]?.id }]);
@@ -725,7 +725,7 @@ function CrudVideos({ videos, setVideos, categories }) {
 function CrudCategories({ categories, setCategories }) {
   const [name, setName] = useState('');
 
-  const handleAdd = (e) => {
+  const handleAdd = (e: any) => {
     e.preventDefault();
     if(!name.trim()) return;
     setCategories([...categories, { id: Date.now(), name }]);
@@ -766,7 +766,7 @@ function CrudPremium({ premiumClasses, setPremiumClasses }) {
 
   const handleDelete = (id) => setPremiumClasses(premiumClasses.filter(c => c.id !== id));
   
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: any) => {
     e.preventDefault();
     setPremiumClasses([...premiumClasses, { 
       id: Date.now(), 
@@ -844,7 +844,7 @@ function CrudContacts({ contacts, setContacts }) {
   const [formData, setFormData] = useState(contacts);
   const [saved, setSaved] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: any) =>{
     e.preventDefault();
     setContacts(formData);
     setSaved(true);
